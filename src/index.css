@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Manrope', 'Inter', system-ui, sans-serif;
+
+    /* Light Mode - Crisp Editorial SaaS */
+    --bg-canvas: #f7f7f8;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f1f1f4;
+    --bg-hover: #ececef;
+    --border-subtle: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+
+    /* Signature Brand Accents (Gold + Forest Emerald) */
+    --accent-gold: #eab308;
+    --accent-gold-bright: #facc15;
+    --accent-gold-soft: rgba(234, 179, 8, 0.14);
+    --accent-forest: #14532d;
+    --accent-forest-soft: rgba(20, 83, 45, 0.12);
+  }
+
+  .dark {
+    /* Dark Mode - Signature Shailley Studio Obsidian & Electric Gold (from reference) */
+    --bg-canvas: #09090b;
+    --bg-surface: #111114;
+    --bg-elevated: #17171b;
+    --bg-hover: #1f1f24;
+    --border-subtle: #242429;
+    --border-strong: #32323a;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    --accent-gold: #facc15;
+    --accent-gold-bright: #fde047;
+    --accent-gold-soft: rgba(250, 204, 21, 0.12);
+    --accent-forest: #22c55e;
+    --accent-forest-soft: rgba(34, 197, 94, 0.12);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(250, 204, 21, 0.45);
+}
+
+/* Subtle radial spotlight effect inspired by the reference card */
+.studio-card-glow {
+  position: relative;
+}
+.dark .studio-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at 50% 0%,
+    rgba(250, 204, 21, 0.055),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* Print styles for Invoice PDF export */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+}
